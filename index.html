@@ -1,0 +1,795 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+
+<title>The End of an Era | Class 9 to 10</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --gold: #e6bd75;
+    --dark: #090909;
+    --white: #ffffff;
+    --muted: #aaa39a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 50% 30%, #332518 0%, transparent 55%),
+        linear-gradient(160deg, #100e0b, #080808 70%);
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    animation: float 7s linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    20% { opacity: .7; }
+    80% { opacity: .4; }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* COMMON */
+
+section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.tag {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 22px;
+}
+
+.heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 8vw, 55px);
+    line-height: 1.25;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    max-width: 500px;
+    margin: 20px auto 0;
+}
+
+.line {
+    height: 2px;
+    width: 65px;
+    background: var(--gold);
+    margin: 25px auto;
+}
+
+/* BUTTONS */
+
+.main-btn {
+    padding: 15px 28px;
+    background: linear-gradient(135deg, #f1d397, #b8863c);
+    border: none;
+    border-radius: 40px;
+    color: #17110a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 0 25px #d4a64a30;
+}
+
+.main-btn:active {
+    transform: scale(.94);
+}
+
+.outline-btn {
+    padding: 13px 25px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    color: var(--gold);
+    cursor: pointer;
+    margin-top: 20px;
+    transition: .3s;
+}
+
+.outline-btn:hover {
+    background: var(--gold);
+    color: black;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    position: relative;
+}
+
+.hero-content {
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 12vw, 85px);
+    line-height: 1.15;
+}
+
+.hero .subtitle {
+    color: #bcb4a7;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: 20px;
+}
+
+.scroll-note {
+    position: absolute;
+    bottom: 35px;
+    color: #8c8171;
+    font-size: 10px;
+    letter-spacing: 3px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(8px); }
+}
+
+/* CARDS */
+
+.card {
+    max-width: 520px;
+    margin: 30px auto;
+    padding: 30px 23px;
+    border: 1px solid #d6ad6530;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #1d1913, #11100e);
+    box-shadow: 0 15px 45px #00000050;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #c3bdb4;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* TRANSITION */
+
+.transition-box {
+    max-width: 500px;
+    margin: 35px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+.class-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 10vw, 65px);
+    color: var(--gold);
+}
+
+.arrow {
+    color: white;
+    font-size: 28px;
+    animation: move 1.5s infinite;
+}
+
+@keyframes move {
+    50% { transform: translateX(8px); }
+}
+
+/* MESSAGE */
+
+.message-box {
+    max-width: 540px;
+    margin: 30px auto;
+    padding: 35px 24px;
+    border-left: 2px solid var(--gold);
+    background: #ffffff08;
+    text-align: left;
+    border-radius: 0 15px 15px 0;
+}
+
+.message-box p {
+    color: #ddd4c7;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+/* WISHES */
+
+.wishes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    max-width: 520px;
+    margin: 30px auto;
+}
+
+.wish {
+    padding: 23px;
+    border: 1px solid #ffffff18;
+    background: #ffffff08;
+    border-radius: 13px;
+    text-align: left;
+}
+
+.wish span {
+    color: var(--gold);
+    font-size: 23px;
+}
+
+.wish h3 {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.wish p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+/* CELEBRATION */
+
+.celebration {
+    padding: 100px 20px;
+    background: radial-gradient(circle, #302315, #090909 70%);
+}
+
+.big-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 12vw, 76px);
+    color: var(--gold);
+    line-height: 1.2;
+    text-shadow: 0 0 30px #c99b4d50;
+}
+
+#celebrateText {
+    min-height: 60px;
+    margin: 25px auto;
+    color: #e8dfd1;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.hidden {
+    display: none;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 55px 20px 35px;
+    text-align: center;
+    border-top: 1px solid #ffffff15;
+    background: #080808;
+}
+
+footer h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 28px;
+}
+
+footer p {
+    color: #888;
+    font-size: 11px;
+    margin-top: 13px;
+    line-height: 2;
+}
+
+.credit {
+    margin-top: 30px;
+    color: #bda16f;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    width: 8px;
+    height: 12px;
+    pointer-events: none;
+    z-index: 100;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media (min-width: 700px) {
+    .wishes {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div id="particles"></div>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="tag">✦ A JOURNEY TO REMEMBER ✦</div>
+
+        <h1>
+            GOODBYE<br>
+            <span class="gold">CLASS 09</span>
+        </h1>
+
+        <div class="line"></div>
+
+        <p class="subtitle">
+            ONE CHAPTER ENDS,<br>
+            ANOTHER BEGINS.
+        </p>
+
+        <button class="main-btn"
+        onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">
+            OPEN OUR STORY →
+        </button>
+
+    </div>
+
+    <div class="scroll-note">SCROLL TO EXPLORE ↓</div>
+
+</section>
+
+
+<!-- STORY SECTION -->
+
+<section id="story">
+
+    <div class="reveal">
+
+        <div class="tag">01 — THE END OF A CHAPTER</div>
+
+        <h2 class="heading">
+            Every ending<br>
+            has a <span class="gold">memory.</span>
+        </h2>
+
+        <p class="description">
+            Class 9 was not just another year.
+            It was a journey filled with laughter,
+            friendship, little moments and memories
+            that we will carry forever.
+        </p>
+
+    </div>
+
+    <div class="card reveal">
+
+        <h3>Dear Friends, ❤️</h3>
+
+        <p>
+            We entered Class 9 as students,
+            but we are leaving with countless memories.
+            The classrooms, the laughter, the fun,
+            the little arguments and all those moments
+            will always have a special place in our hearts.
+            <br><br>
+            Time moves forward, but some memories
+            never fade.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- TRANSITION SECTION -->
+
+<section>
+
+    <div class="reveal">
+
+        <div class="tag">02 — A NEW BEGINNING</div>
+
+        <h2 class="heading">
+            From one chapter<br>
+            to <span class="gold">another.</span>
+        </h2>
+
+        <div class="transition-box">
+
+            <div>
+                <div class="class-number">09</div>
+                <small style="color:#aaa">CLASS NINE</small>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div>
+                <div class="class-number">10</div>
+                <small style="color:#aaa">CLASS TEN</small>
+            </div>
+
+        </div>
+
+        <p class="description">
+            New challenges, new dreams,
+            new responsibilities and a new journey.
+            Let's make this next chapter unforgettable!
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SPECIAL MESSAGE -->
+
+<section>
+
+    <div class="reveal">
+
+        <div class="tag">03 — A MESSAGE FROM THE HEART</div>
+
+        <h2 class="heading">
+            Some moments<br>
+            are <span class="gold">forever.</span>
+        </h2>
+
+        <div class="message-box">
+
+            <p>
+                To all my classmates,
+                <br><br>
+                Maybe we won't sit in the same classrooms
+                forever. Maybe our paths will change
+                someday.
+                <br><br>
+                But I hope we never forget the time
+                we spent together.
+                <br><br>
+                Let's support each other, chase our dreams
+                and make our Class 10 journey even more
+                beautiful.
+                <br><br>
+                No matter where life takes us,
+                may our friendship always remain special.
+                ❤️
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WISHES SECTION -->
+
+<section>
+
+    <div class="reveal">
+
+        <div class="tag">04 — BEST WISHES</div>
+
+        <h2 class="heading">
+            Here's to <span class="gold">us!</span>
+        </h2>
+
+        <p class="description">
+            A little wish for everyone beginning
+            this new chapter.
+        </p>
+
+    </div>
+
+    <div class="wishes reveal">
+
+        <div class="wish">
+            <span>✦</span>
+            <h3>Dream Big</h3>
+            <p>May every one of us achieve something amazing.</p>
+        </div>
+
+        <div class="wish">
+            <span>♡</span>
+            <h3>Stay Together</h3>
+            <p>May our friendship grow stronger with time.</p>
+        </div>
+
+        <div class="wish">
+            <span>★</span>
+            <h3>Work Hard</h3>
+            <p>May our efforts turn into beautiful achievements.</p>
+        </div>
+
+        <div class="wish">
+            <span>∞</span>
+            <h3>Make Memories</h3>
+            <p>May Class 10 become another unforgettable year.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CELEBRATION SECTION -->
+
+<section class="celebration">
+
+    <div class="reveal">
+
+        <div class="tag">05 — THE NEXT CHAPTER</div>
+
+        <h1 class="big-title">
+            HELLO<br>
+            CLASS 10!
+        </h1>
+
+        <p id="celebrateText">
+            A new journey starts here.<br>
+            Are you ready?
+        </p>
+
+        <button class="main-btn" onclick="celebrate()">
+            LET'S CELEBRATE! ✨
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL MESSAGE -->
+
+<section>
+
+    <div class="reveal">
+
+        <div class="tag">UNTIL WE MEET AGAIN</div>
+
+        <h2 class="heading">
+            This is not<br>
+            <span class="gold">the end.</span>
+        </h2>
+
+        <p class="description">
+            It's just the beginning of another
+            beautiful story.
+            <br><br>
+            Thank you for being a part of this journey.
+        </p>
+
+        <div class="line"></div>
+
+        <h2 style="font-family:'Playfair Display';color:var(--gold)">
+            Forever Classmates. ❤️
+        </h2>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>The End of an Era</h2>
+
+    <p>
+        CLASS 09 → CLASS 10<br>
+        A JOURNEY FULL OF MEMORIES
+    </p>
+
+    <div class="credit">
+        CREATED WITH ❤️ BY AYUS
+    </div>
+
+    <p style="margin-top:20px">
+        © 2026 • A SPECIAL MEMORY
+    </p>
+
+</footer>
+
+
+<script>
+
+// FLOATING GOLD PARTICLES
+
+const particleArea = document.getElementById("particles");
+
+for (let i = 0; i < 35; i++) {
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDelay = Math.random() * 7 + "s";
+    particle.style.animationDuration =
+        (5 + Math.random() * 7) + "s";
+
+    particleArea.appendChild(particle);
+
+}
+
+
+// SCROLL REVEAL
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+
+// CELEBRATION EFFECT
+
+function celebrate() {
+
+    const message = document.getElementById("celebrateText");
+
+    message.innerHTML =
+        "🎉 WE DID IT! 🎉<br>" +
+        "GOODBYE CLASS 9, HELLO CLASS 10!<br>" +
+        "Wishing everyone an amazing journey ahead! ❤️";
+
+    for (let i = 0; i < 100; i++) {
+
+        const confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.style.left = Math.random() * 100 + "vw";
+
+        confetti.style.background = [
+            "#e6bd75",
+            "#ffffff",
+            "#d89b42",
+            "#f1d397"
+        ][Math.floor(Math.random() * 4)];
+
+        confetti.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        confetti.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 6000);
+
+    }
+
+}
+
+</script>
+
+</body>
+  </html>
+  
